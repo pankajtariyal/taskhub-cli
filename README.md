@@ -8,6 +8,8 @@ A Java console-based task manager built to practice OOP, `Scanner` input handlin
 - Search Task by ID
 - Update Task by ID (status)
 - Delete Task by ID
+- Persist tasks to file (Binary)
+- Read tasks from file (Binary)
 
 ## Tech Stack
 - Java
@@ -34,14 +36,12 @@ mvn exec:java -Dexec.mainClass="com.taskhub_cli.Main"
 
 
 Notes
-
 Tasks are stored in memory (no database yet).
+There is option for save tasks in file (binary) and read from file (binary).
 
 Status values: TODO, DONE.
 
 Future Improvements
-
- Persist tasks to file (JSON)
 
  Better input validation (non-numeric IDs)
 
