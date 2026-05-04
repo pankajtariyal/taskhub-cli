@@ -1,10 +1,11 @@
 package com.taskhub_cli;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Task {
-
+public class Task implements Serializable {
+    private static final long serialVersionUID = 1L;
     private int id;
     private String title;
     private LocalDateTime created_at;

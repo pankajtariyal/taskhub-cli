@@ -1,5 +1,9 @@
 package com.taskhub_cli;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +27,9 @@ public class Main {
             System.out.println("3. Search Task by ID");
             System.out.println("4. Update Task by ID");
             System.out.println("5. Delete Task by ID");
-            System.out.println("6. Exits");
+            System.out.println("6. Save Task To Binary File");
+            System.out.println("7. Read Task from Binary  file");
+            System.out.println("8. Exits");
             System.out.print("Choose an option:\t");
             String option = sc.nextLine();
             System.out.println();
@@ -47,6 +53,12 @@ public class Main {
                     deleteTaskFromList(sc, taskList);
                     break;
                 case "6":
+                    saveTaskT0FileInBinary(sc, taskList);
+                    break;
+                case "7":
+                    ReadTaskFromFileInBinary(sc, taskList);
+                    break;
+                case "8":
                     flag = false;
                     System.out.println();
                     System.out.println("Goodbye!");
@@ -59,6 +71,51 @@ public class Main {
 
         }
 
+    }
+
+    private void ReadTaskFromFileInBinary(Scanner sc, List<Task> taskList) {
+        try{
+//            String userHome = System.getProperty("user.home");
+//            String taskDir = "taskhubcli";
+//            String dirPath = userHome+File.separator+taskDir;
+            System.out.print("Enter file Path:");
+            String dirPath = sc.nextLine();
+            File file = new File(dirPath);
+            if(!file.exists()){
+                throw new IOException("File not exists.");
+            }
+
+            try(ObjectInputStream inputStream = new ObjectInputStream(Files.newInputStream(file.toPath()))){
+                List<Task> taskList1 =(List<Task>) inputStream.readObject();
+                for(Task task: taskList1){
+                    System.out.println(task);
+                }
+            } catch (ClassNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+
+        }catch (IOException io){
+            io.printStackTrace();
+        }
+    }
+
+    private void saveTaskT0FileInBinary(Scanner sc, List<Task> taskList) {
+        try {
+            String userHome = System.getProperty("user.home");
+            String taskDir = "taskhubcli";
+            String dirPath = userHome+File.separator+taskDir;
+            Files.createDirectories(Paths.get(dirPath));
+            System.out.println("save as :");
+            String fileName = sc.nextLine();
+            File file = new File(dirPath,fileName+".ser");
+            try(ObjectOutputStream objectOutputStream = new ObjectOutputStream(Files.newOutputStream(file.toPath()));){
+                objectOutputStream.writeObject(taskList);
+            }
+            System.out.println("File saved successfully! :"  +file.getAbsolutePath());
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public Task addTask(Scanner scanner, int count) {
